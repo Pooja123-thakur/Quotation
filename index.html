@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel Crowner — AP State Government E-Commerce Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #102040;
+    --navy-light: #1a3158;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E8C0;
+    --cream: #FAF7F0;
+    --white: #FFFFFF;
+    --text: #1C2B3A;
+    --text-muted: #5A6E80;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { margin: 0; size: A4; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .cover-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .cover-accent-bar {
+    height: 5px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+  .cover-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 64px 72px;
+    position: relative;
+    z-index: 2;
+  }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .logo-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--gold-light); letter-spacing: 0.04em; }
+  .logo-tag { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.45); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 5px; }
+  .doc-badge { border: 1px solid var(--border); padding: 8px 18px; border-radius: 3px; font-size: 11px; font-weight: 600; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+  .cover-center { text-align: center; padding: 40px 0; }
+  .cover-eyebrow { font-size: 11px; font-weight: 600; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 28px; }
+  .cover-title { font-family: 'Playfair Display', serif; font-size: 54px; font-weight: 900; color: var(--white); line-height: 1.1; margin-bottom: 16px; }
+  .cover-title span { color: var(--gold-light); }
+  .cover-subtitle { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.6); max-width: 560px; margin: 0 auto 48px; line-height: 1.6; }
+  .cover-divider { width: 80px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0 auto 48px; }
+  .cover-meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(201,168,76,0.2); border: 1px solid rgba(201,168,76,0.2); border-radius: 4px; overflow: hidden; max-width: 700px; margin: 0 auto; }
+  .cover-meta-item { background: rgba(255,255,255,0.04); padding: 20px 24px; text-align: center; }
+  .cover-meta-label { font-size: 10px; font-weight: 600; color: var(--gold); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; }
+  .cover-meta-value { font-size: 13px; font-weight: 500; color: var(--white); line-height: 1.3; }
+  .cover-bottom { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 40px; border-top: 1px solid rgba(201,168,76,0.15); }
+  .cover-bottom-left { font-size: 11px; color: rgba(255,255,255,0.35); line-height: 1.8; }
+  .phase-pill { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 20px; border-radius: 2px; }
+
+  /* ─── PAGES ─── */
+  .page { background: var(--cream); page-break-after: always; }
+  .page-header { background: var(--navy); overflow: hidden; }
+  .page-header-nav { padding: 14px 64px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(201,168,76,0.12); }
+  .page-header-brand { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 600; color: var(--gold); letter-spacing: 0.06em; }
+  .page-header-doc-ref { font-size: 10px; font-weight: 500; color: rgba(255,255,255,0.28); letter-spacing: 0.1em; }
+  .page-header-title-band { padding: 24px 64px 28px; position: relative; }
+  .page-header-title-band::after { content: ''; position: absolute; bottom: 0; left: 64px; width: 52px; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 2px; }
+  .page-header-section { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--white); line-height: 1.15; letter-spacing: -0.01em; }
+  .page-header-section em { color: var(--gold-light); font-style: normal; }
+  .page-content { padding: 48px 64px; }
+  .page-footer { background: var(--navy); padding: 18px 64px; display: flex; justify-content: space-between; align-items: center; }
+  .page-footer-text { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.06em; }
+  .page-footer-confidential { font-size: 10px; font-weight: 700; color: var(--gold); letter-spacing: 0.14em; text-transform: uppercase; }
+
+  .section-label { font-size: 10px; font-weight: 700; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); opacity: 0.4; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; color: var(--navy); line-height: 1.15; margin-bottom: 24px; }
+  .section-title em { color: var(--gold); font-style: normal; }
+  .body-text { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; max-width: 800px; }
+
+  /* ─── OVERVIEW CARDS ─── */
+  .overview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 32px 0; }
+  .overview-card { background: var(--white); border: 1px solid rgba(10,22,40,0.08); border-radius: 6px; padding: 28px 24px; position: relative; overflow: hidden; }
+  .overview-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+  .overview-card-icon { font-size: 28px; margin-bottom: 14px; }
+  .overview-card-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .overview-card-text { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+  /* ─── STATS ─── */
+  .stats-row { display: grid; gap: 20px; margin: 28px 0; }
+  .stat-box { background: var(--white); border: 1px solid rgba(10,22,40,0.08); border-radius: 6px; padding: 24px; text-align: center; position: relative; }
+  .stat-box::after { content: ''; position: absolute; bottom: 0; left: 20%; right: 20%; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); border-radius: 1px; }
+  .stat-box-value { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; color: var(--navy); line-height: 1; margin-bottom: 6px; }
+  .stat-box-label { font-size: 11px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ─── TECH TABLE ─── */
+  .tech-table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+  .tech-table thead tr { background: var(--navy); }
+  .tech-table thead th { padding: 14px 20px; text-align: left; font-size: 10px; font-weight: 700; color: var(--gold); letter-spacing: 0.14em; text-transform: uppercase; }
+  .tech-table tbody tr { border-bottom: 1px solid rgba(10,22,40,0.07); }
+  .tech-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.7); }
+  .tech-table tbody tr:nth-child(odd) { background: var(--white); }
+  .tech-table tbody td { padding: 13px 20px; font-size: 13px; color: var(--text); vertical-align: top; }
+  .tech-table tbody td:first-child { font-weight: 600; color: var(--navy); width: 18%; }
+  .tech-table tbody td:nth-child(2) { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--gold); font-weight: 500; width: 20%; }
+  .tech-table tbody td:last-child { color: var(--text-muted); }
+
+  /* ─── MODULES TABLE (no hours) ─── */
+  .modules-table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+  .modules-table thead tr { background: var(--navy); }
+  .modules-table thead th { padding: 14px 16px; text-align: left; font-size: 10px; font-weight: 700; color: var(--gold); letter-spacing: 0.14em; text-transform: uppercase; }
+  .modules-table tbody tr { border-bottom: 1px solid rgba(10,22,40,0.07); }
+  .modules-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.7); }
+  .modules-table tbody tr:nth-child(odd) { background: var(--white); }
+  .modules-table tbody td { padding: 10px 16px; font-size: 13px; color: var(--text-muted); vertical-align: top; }
+  .modules-table tbody td:first-child { width: 4%; font-weight: 700; color: rgba(201,168,76,0.7); font-size: 11px; font-family: 'DM Mono', monospace; }
+  .modules-table tbody td:nth-child(2) { width: 28%; font-weight: 600; color: var(--navy); font-size: 13px; }
+
+  /* ─── DEAL PRICE BOX ─── */
+  .deal-box {
+    background: var(--navy);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 32px 0;
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+
+  .deal-header {
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+    padding: 28px 40px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .deal-header-left {}
+
+  .deal-header-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .deal-header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .deal-badge {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .deal-includes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+
+  .deal-include-item {
+    padding: 16px 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    border-right: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+
+  .deal-include-item:nth-child(even) { border-right: none; }
+
+  .deal-include-icon {
+    color: var(--gold);
+    font-size: 14px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .deal-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 40px;
+    background: rgba(201,168,76,0.08);
+    border-top: 1px solid rgba(201,168,76,0.25);
+  }
+
+  .deal-price-left {}
+
+  .deal-price-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .deal-price-description {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+    max-width: 420px;
+  }
+
+  .deal-price-amount {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .deal-price-figure {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .deal-price-note {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    text-align: right;
+    margin-top: 6px;
+  }
+
+  /* ─── EXCLUSIONS NOTE ─── */
+  .cost-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: rgba(201,168,76,0.07);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    border-radius: 0 4px 4px 0;
+    margin-top: 16px;
+    line-height: 1.85;
+  }
+
+  /* ─── SCALING ALERT ─── */
+  .scaling-alert {
+    background: linear-gradient(135deg, #0A1628, #162a4a);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin: 24px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scaling-alert::after {
+    content: '⚠';
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 72px;
+    opacity: 0.05;
+    line-height: 1;
+  }
+
+  .scaling-alert-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .scaling-alert-title::before { content: '⚠'; font-size: 15px; }
+
+  .scaling-alert-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+  }
+
+  .scaling-alert-text strong { color: var(--gold); font-weight: 600; }
+
+  /* ─── TWO COL / LIST ─── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 24px 0; }
+  .list-card { background: var(--white); border: 1px solid rgba(10,22,40,0.08); border-radius: 6px; padding: 28px; }
+  .list-card-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(10,22,40,0.08); }
+  .list-card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .list-card ul li { font-size: 13px; color: var(--text-muted); padding-left: 20px; position: relative; line-height: 1.55; }
+  .list-card ul li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: 11px; top: 1px; }
+
+  /* ─── TEAM ─── */
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 28px 0; }
+  .team-card { background: var(--white); border: 1px solid rgba(10,22,40,0.08); border-radius: 6px; padding: 28px 24px; text-align: center; }
+  .team-avatar { width: 56px; height: 56px; background: linear-gradient(135deg, var(--navy), var(--navy-light)); border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .team-role { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .team-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ─── CLOSING ─── */
+  .closing-banner { background: var(--navy); border-radius: 8px; padding: 48px 56px; position: relative; overflow: hidden; margin-top: 32px; }
+  .closing-banner::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgba(201,168,76,0.06); }
+  .closing-banner-bar { width: 60px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+  .closing-banner-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--white); margin-bottom: 12px; margin-top: 16px; }
+  .closing-banner-text { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.75; max-width: 620px; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-accent-bar"></div>
+  <div class="cover-body">
+    <div class="cover-top">
+      <div class="logo-block">
+        <div class="logo-name">Pixel Crowner</div>
+        <div class="logo-tag">Technology Solutions</div>
+      </div>
+      <div class="doc-badge">Official Quotation — Phase 1</div>
+    </div>
+
+    <div class="cover-center">
+      <div class="cover-eyebrow">Andhra Pradesh State Government Initiative</div>
+      <div class="cover-title">Multi-Vendor<br><span>E-Commerce</span><br>Platform</div>
+      <div class="cover-subtitle">A scalable, production-ready marketplace connecting retail buyers, vendors, and self-help groups — built for the people of Andhra Pradesh.</div>
+      <div class="cover-divider"></div>
+      <div class="cover-meta-grid">
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">Client</div>
+          <div class="cover-meta-value">AP State Government<br>via Pixel Crowner</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">Platforms</div>
+          <div class="cover-meta-value">Web · iOS · Android</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">Project Type</div>
+          <div class="cover-meta-value">Multi-Vendor Marketplace</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">Document Date</div>
+          <div class="cover-meta-value">April 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-bottom">
+      <div class="cover-bottom-left">
+        Prepared by Pixel Crowner · Confidential &amp; Proprietary<br>
+        This document is intended solely for the named client.
+      </div>
+      <div class="phase-pill">Phase 1 Quotation</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ PAGE 1 — OVERVIEW ══════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-nav">
+      <div class="page-header-brand">Pixel Crowner</div>
+      <div class="page-header-doc-ref">AP E-Commerce Platform · Phase 1</div>
+    </div>
+    <div class="page-header-title-band">
+      <div class="page-header-section">Project <em>Overview</em></div>
+    </div>
+  </div>
+  <div class="page-content">
+
+    <div class="section-label">01 — Overview</div>
+    <div class="section-title">Building a <em>Modern Marketplace</em><br>for Andhra Pradesh</div>
+
+    <p class="body-text">
+      The proposed solution is a scalable multi-vendor e-commerce platform serving retail buyers and a diverse ecosystem of sellers — including retail vendors, wholesale vendors, and self-help groups — with a buyer experience comparable to leading national marketplace platforms.
+    </p>
+    <p class="body-text">
+      Phase 1 establishes the production-ready foundation for an initial controlled rollout targeting <strong>1,000 concurrent users</strong>. Phase 2 will follow once operations are validated, targeting broader scale and advanced capabilities.
+    </p>
+
+    <div class="stats-row" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="stat-box">
+        <div class="stat-box-value">22</div>
+        <div class="stat-box-label">Delivery Modules</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-value">3</div>
+        <div class="stat-box-label">Platforms</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-value">1K</div>
+        <div class="stat-box-label">Target Users (P1)</div>
+      </div>
+    </div>
+
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="overview-card-icon">🛍️</div>
+        <div class="overview-card-title">Buyer-First Experience</div>
+        <div class="overview-card-text">Full-featured buyer journey — browse, search, cart, checkout, order tracking, and notifications — across web, iOS, and Android.</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-card-icon">🏪</div>
+        <div class="overview-card-title">Multi-Vendor Ecosystem</div>
+        <div class="overview-card-text">Supports retail vendors, bulk vendors, and self-help groups with dedicated onboarding, catalogue management, and order workflows.</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-card-icon">⚙️</div>
+        <div class="overview-card-title">Admin &amp; Operations</div>
+        <div class="overview-card-text">Central admin panel for user management, seller approvals, order monitoring, basic reporting, and business visibility.</div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top: 36px;">Delivery Scope</div>
+    <p class="body-text">
+      This quotation covers <strong>design, development, integration, QA, environment setup, technical documentation, and deployment support</strong> for Phase 1. The engineering approach uses a shared React Native codebase for mobile, FastAPI for backend, PostgreSQL for transactional data, Redis for caching, Elasticsearch for search, Kafka for event-driven workflows, and AWS for infrastructure.
+    </p>
+
+  </div>
+  <div class="page-footer">
+    <div class="page-footer-text">Pixel Crowner · AP E-Commerce Platform · Phase 1</div>
+    <div class="page-footer-confidential">Confidential</div>
+  </div>
+</div>
+
+
+<!-- ══════════ PAGE 2 — TECH STACK ══════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-nav">
+      <div class="page-header-brand">Pixel Crowner</div>
+      <div class="page-header-doc-ref">AP E-Commerce Platform · Phase 1</div>
+    </div>
+    <div class="page-header-title-band">
+      <div class="page-header-section">Technology <em>Stack</em></div>
+    </div>
+  </div>
+  <div class="page-content">
+
+    <div class="section-label">02 — Architecture</div>
+    <div class="section-title">Phase 1 <em>Technology</em> Stack</div>
+    <p class="body-text">Each technology was selected for production reliability, team velocity, and a clear upgrade path to Phase 2 scale requirements.</p>
+
+    <table class="tech-table">
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Technology</th>
+          <th>Phase 1 Scope</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Mobile Apps</td><td>React Native</td><td>Shared codebase for iOS and Android buyer-facing app with platform-specific build and App Store submission support.</td></tr>
+        <tr><td>Web App</td><td>React (Web)</td><td>Responsive web application for browsing, account management, seller-facing pages, and admin access.</td></tr>
+        <tr><td>Backend APIs</td><td>FastAPI</td><td>Authentication, user management, seller onboarding, catalogue, cart, checkout, payments, notifications, and admin APIs.</td></tr>
+        <tr><td>Primary Database</td><td>PostgreSQL</td><td>Transactional data for users, sellers, products, orders, payments, and related business flows.</td></tr>
+        <tr><td>Cache</td><td>Redis</td><td>Session handling and performance optimisation for hot data and cacheable workflows.</td></tr>
+        <tr><td>Search</td><td>Elasticsearch</td><td>Product search, filter, and catalogue query optimisation for fast, relevant buyer discovery.</td></tr>
+        <tr><td>Event Processing</td><td>Kafka</td><td>Event-driven handling for notifications and selected background workflows.</td></tr>
+        <tr><td>Cloud Infrastructure</td><td>AWS</td><td>Compute, database hosting, storage, CI/CD, environments, and monitoring foundation.</td></tr>
+        <tr><td>File Storage</td><td>AWS S3</td><td>Product assets, seller media, and related file storage.</td></tr>
+        <tr><td>Notifications</td><td>Push / Email / SMS</td><td>Order lifecycle and transactional notifications covering major buyer-facing events.</td></tr>
+        <tr><td>Documentation</td><td>README + Tech Docs</td><td>Setup, deployment, and technical operational guidance for all delivered components.</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+  <div class="page-footer">
+    <div class="page-footer-text">Pixel Crowner · AP E-Commerce Platform · Phase 1</div>
+    <div class="page-footer-confidential">Confidential</div>
+  </div>
+</div>
+
+
+<!-- ══════════ PAGE 3 — MODULE SCOPE ══════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-nav">
+      <div class="page-header-brand">Pixel Crowner</div>
+      <div class="page-header-doc-ref">AP E-Commerce Platform · Phase 1</div>
+    </div>
+    <div class="page-header-title-band">
+      <div class="page-header-section">Module-Wise <em>Scope</em></div>
+    </div>
+  </div>
+  <div class="page-content">
+
+    <div class="section-label">03 — Scope</div>
+    <div class="section-title">Phase 1 <em>Module Breakdown</em></div>
+    <p class="body-text">22 modules covering full-stack development, testing, infrastructure, and documentation — from requirements through to deployment.</p>
+
+    <table class="modules-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Module</th>
+          <th>What is Covered</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td>Requirements &amp; Planning</td><td>Requirement discussions, functional clarification, planning, and breakdown.</td></tr>
+        <tr><td>02</td><td>System Architecture &amp; Design</td><td>App architecture, backend structure, database design, API planning.</td></tr>
+        <tr><td>03</td><td>UI/UX Design (Web + Mobile)</td><td>Visual design, screen design, layout decisions, and interface preparation.</td></tr>
+        <tr><td>04</td><td>Backend – Core API &amp; DB Setup</td><td>FastAPI setup, PostgreSQL data model, service foundation, storage integration.</td></tr>
+        <tr><td>05</td><td>Authentication &amp; User Mgmt</td><td>Registration, login, profiles, role handling, session management.</td></tr>
+        <tr><td>06</td><td>Seller / Vendor Onboarding</td><td>Seller registration, profile setup, onboarding workflow, approval flow.</td></tr>
+        <tr><td>07</td><td>Product Catalogue &amp; Search</td><td>Product creation, categories, images, inventory support, searchable catalogue.</td></tr>
+        <tr><td>08</td><td>Inventory &amp; Order Lifecycle</td><td>Inventory updates, order state management, cancellation support.</td></tr>
+        <tr><td>09</td><td>Cart, Checkout &amp; Order Mgmt</td><td>Cart flow, checkout, order confirmation, returns and refunds handling.</td></tr>
+        <tr><td>10</td><td>Payment Gateway Integration</td><td>Two payment gateways, transaction handling, refund and partial payment support.</td></tr>
+        <tr><td>11</td><td>Order Tracking &amp; Notifications</td><td>Buyer order status tracking and push/email/SMS notifications for key events.</td></tr>
+        <tr><td>12</td><td>Admin Panel (Basic Ops)</td><td>Admin dashboard for user mgmt, seller approvals, order monitoring, product control.</td></tr>
+        <tr><td>13</td><td>Web Application</td><td>Responsive web interface for key customer flows and Phase 1 modules.</td></tr>
+        <tr><td>14</td><td>Mobile App (React Native)</td><td>Shared mobile app for buyer journeys, cart, checkout, order tracking — iOS &amp; Android.</td></tr>
+        <tr><td>15</td><td>Reporting (Basic)</td><td>Sales, orders, sellers, and summary-level business visibility for admin users.</td></tr>
+        <tr><td>16</td><td>Security Best Practices</td><td>Secure coding, validation, role checks, audit support, payment security controls.</td></tr>
+        <tr><td>17</td><td>System Integration &amp; Final QA</td><td>Functional, integration, end-to-end, and regression testing for launch readiness.</td></tr>
+        <tr><td>18</td><td>Performance Testing (1K Load)</td><td>Controlled load validation for Phase 1 traffic and performance tuning.</td></tr>
+        <tr><td>19</td><td>Deployment Environment Setup</td><td>AWS deployment preparation, CI/CD support, and deployment readiness.</td></tr>
+        <tr><td>20</td><td>Technical Documentation</td><td>README files and technical product documentation for setup and operations.</td></tr>
+        <tr><td>21</td><td>Monitoring &amp; Cost Governance</td><td>Monitoring dashboards, alerts, log visibility, and cost tracking.</td></tr>
+        <tr><td>22</td><td>Project Management</td><td>Sprint coordination, communication, progress reviews, delivery management.</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+  <div class="page-footer">
+    <div class="page-footer-text">Pixel Crowner · AP E-Commerce Platform · Phase 1</div>
+    <div class="page-footer-confidential">Confidential</div>
+  </div>
+</div>
+
+
+<!-- ══════════ PAGE 4 — COMMERCIAL DEAL ══════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-nav">
+      <div class="page-header-brand">Pixel Crowner</div>
+      <div class="page-header-doc-ref">AP E-Commerce Platform · Phase 1</div>
+    </div>
+    <div class="page-header-title-band">
+      <div class="page-header-section">Commercial <em>Proposal</em></div>
+    </div>
+  </div>
+  <div class="page-content">
+
+    <div class="section-label">04 — Costing</div>
+    <div class="section-title">Phase 1 <em>Fixed-Price Deal</em></div>
+    <p class="body-text">
+      The following is a single all-inclusive fixed price for the complete Phase 1 scope — covering all 22 modules across design, development, QA, DevOps, and delivery. No hourly break-up. One number. Everything delivered.
+    </p>
+
+    <!-- THE DEAL BOX -->
+    <div class="deal-box">
+      <div class="deal-header">
+        <div class="deal-header-left">
+          <div class="deal-header-eyebrow">All-Inclusive · Fixed Price</div>
+          <div class="deal-header-title">Phase 1 Complete Delivery —<br>22 Modules · Web · iOS · Android</div>
+        </div>
+        <div class="deal-badge">Phase 1 Deal</div>
+      </div>
+
+      <div class="deal-includes">
+        <div class="deal-include-item"><span class="deal-include-icon">✦</span>Requirements, planning &amp; full system architecture</div>
+        <div class="deal-include-item"><span class="deal-include-icon">✦</span>UI/UX design for web and mobile interfaces</div>
+        <div class="deal-include-item"><span class="deal-include-icon">✦</span>Complete backend API development (FastAPI + PostgreSQL)</div>
+        <div class="deal-include-item"><span class="deal-include-icon">✦</span>React Native mobile app — iOS &amp; Android builds</div>
+        <div class="deal-include-item"><span class="deal-include-icon">✦</span>Responsive web application (buyer, seller &amp; admin)</div>
+        <div class="deal-include-item"><span class="deal-include-icon">✦</span>Two payment gateway integrations with refund support</div>
+        <div class="deal-include-item"><span class="deal-include-icon">✦</span>Seller onboarding, catalogue, inventory &amp; order management</div>
+        <div class="deal-include-item"><span class="deal-include-icon">✦</span>Admin panel, reporting &amp; monitoring dashboards</div>
+        <div class="deal-include-item"><span class="deal-include-icon">✦</span>Full QA, load testing (validated to 1,000 users) &amp; security</div>
+        <div class="deal-include-item"><span class="deal-include-icon">✦</span>AWS deployment, CI/CD setup &amp; technical documentation</div>
+      </div>
+
+      <div class="deal-price-row">
+        <div class="deal-price-left">
+          <div class="deal-price-label">Total Phase 1 Investment</div>
+          <div class="deal-price-description">
+            Fixed-price engagement inclusive of a 15% contingency buffer.
+            Third-party pen testing, AWS running costs, payment gateway charges,
+            and App Store fees are billed separately.
+          </div>
+        </div>
+        <div class="deal-price-amount">
+          <div class="deal-price-figure">₹17,12,925</div>
+          <div class="deal-price-note">Inclusive of 15% contingency · GST as applicable</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXCLUSIONS NOTE -->
+    <div class="cost-note">
+      <strong>What is NOT included in this price:</strong><br>
+      · <strong>Third-Party Penetration Testing</strong> — Mandatory for a government platform. Must be engaged with an independent security vendor separately. Estimated range: ₹1,50,000–₹3,50,000 depending on vendor and testing depth (black-box, grey-box, API-focused).<br>
+      · <strong>AWS Infrastructure Running Costs</strong> — Monthly cloud hosting fees are operational expenses billed directly by AWS.<br>
+      · <strong>Payment Gateway Charges</strong> — Commercial and per-transaction fees levied by the gateway providers.<br>
+      · <strong>App Store Account Fees</strong> — Apple Developer Program and Google Play Console registration fees.<br>
+      · <strong>GST</strong> — Applicable as per prevailing tax regulations.
+    </div>
+
+    <!-- SCALING ALERT -->
+    <div class="scaling-alert">
+      <div class="scaling-alert-title">Important: This Price Covers 1,000 Users Only</div>
+      <div class="scaling-alert-text">
+        The entire Phase 1 scope — architecture, infrastructure sizing, load testing, and performance tuning — is designed and validated exclusively for <strong>1,000 concurrent users</strong>. Any requirement to support a higher user volume, expanded seller base, increased catalogue size, or broader geographic rollout <strong>will be treated as out-of-scope and priced separately</strong>. Future scaling is not covered under this deal and will require a fresh engagement under Phase 2 or a dedicated scaling exercise.
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <div class="page-footer-text">Pixel Crowner · AP E-Commerce Platform · Phase 1</div>
+    <div class="page-footer-confidential">Confidential</div>
+  </div>
+</div>
+
+
+<!-- ══════════ PAGE 5 — PHASE 2 & TEAM ══════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-nav">
+      <div class="page-header-brand">Pixel Crowner</div>
+      <div class="page-header-doc-ref">AP E-Commerce Platform · Phase 1</div>
+    </div>
+    <div class="page-header-title-band">
+      <div class="page-header-section">Phase 2 Roadmap &amp; <em>Team</em></div>
+    </div>
+  </div>
+  <div class="page-content">
+
+    <div class="section-label">05 — Roadmap &amp; Scope Boundaries</div>
+    <div class="section-title">Phase 2 <em>Roadmap</em> &amp; What's Excluded</div>
+
+    <div class="two-col">
+      <div class="list-card">
+        <div class="list-card-title">📍 Recommended Phase 2 Scope</div>
+        <ul>
+          <li>Scale-out architecture for concurrency beyond 1,000 users</li>
+          <li>Advanced seller tools, richer dashboards, and deeper analytics</li>
+          <li>Expanded search, recommendation, and personalisation capabilities</li>
+          <li>AI-powered customer support agent and automation workflows</li>
+          <li>Predictive analytics for demand, inventory, and anomaly detection</li>
+          <li>Broader notification personalisation and campaign workflows</li>
+          <li>Integrations with logistics providers, ERP, CRM, and marketing tools</li>
+          <li>Enhanced observability and scale-focused infrastructure hardening</li>
+          <li>Wider geographic and user-base rollout beyond Phase 1 baseline</li>
+        </ul>
+      </div>
+      <div class="list-card">
+        <div class="list-card-title">🚫 Excluded from Phase 1</div>
+        <ul>
+          <li>Third-party penetration testing (quoted by external vendor)</li>
+          <li>AWS monthly hosting &amp; infrastructure running costs</li>
+          <li>Payment gateway commercial / transaction charges</li>
+          <li>Apple App Store and Google Play account fees</li>
+          <li>AI recommendation engine &amp; AI chatbot</li>
+          <li>Predictive analytics and automation capabilities</li>
+          <li>Scaling beyond 1,000 concurrent users</li>
+          <li>End-user manuals (README &amp; technical docs only)</li>
+          <li>Multi-language / regional language support</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top: 40px;">06 — Team</div>
+    <div class="section-title">Proposed <em>Team</em> Composition</div>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">🏗️</div>
+        <div class="team-role">Architect / Technical Lead</div>
+        <div class="team-desc">Owns overall system design, technology decisions, code quality standards, security oversight, and Phase 1 delivery governance.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">📱</div>
+        <div class="team-role">Frontend + Mobile Developer</div>
+        <div class="team-desc">Delivers the React Native mobile app (iOS + Android) and the responsive web application across all buyer and seller-facing modules.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">⚙️</div>
+        <div class="team-role">Backend Developer</div>
+        <div class="team-desc">Builds all FastAPI services, database models, integrations, payment gateways, and core business logic across every Phase 1 module.</div>
+      </div>
+    </div>
+
+    <div class="closing-banner">
+      <div class="closing-banner-bar"></div>
+      <div class="closing-banner-title">Built Lean. Ready for Scale.</div>
+      <div class="closing-banner-text">
+        This Phase 1 proposal delivers a commercially lean but technically sound platform — operationally useful from day one and architected for the growth demands of Phase 2. Every design decision preserves the ability to scale, without carrying premature complexity into the initial rollout. Scaling beyond the 1,000-user baseline will be re-scoped and priced as a fresh engagement.
+      </div>
+      <div style="font-size: 13px; color: rgba(255,255,255,0.35);">
+        Pixel Crowner &nbsp;·&nbsp; AP State Government E-Commerce Initiative &nbsp;·&nbsp; Phase 1 Quotation
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <div class="page-footer-text">Pixel Crowner · AP E-Commerce Platform · Phase 1</div>
+    <div class="page-footer-confidential">Confidential</div>
+  </div>
+</div>
+
+</body>
+</html>
